@@ -1,0 +1,11 @@
+{
+  "name": "assignment3",
+  "version": "1.0.0",
+  "main": "Part2.js",
+  "scripts": {
+    "start": "node Part2.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

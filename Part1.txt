@@ -1,0 +1,40 @@
+//------------------------------------------------------------------------
+// 1
+The Node.js Event Loop is a process that lets Node.js do many things at the same time using only one thread.
+It checks if there is any finished async work waiting, and if the call stack is empty it runs the callback.
+Because of this Node can handle a lot of requests without blocking.
+
+
+//------------------------------------------------------------------------
+// 2
+Libuv is a library written in C that Node.js depends on.
+It is responsible for the event loop, the thread pool, and async operations on different platforms.
+So when Node needs to read a file or open a network connection, Libuv helps do that in the background.
+
+
+//------------------------------------------------------------------------
+// 3
+When an async operation starts, Node gives it to Libuv or the operating system and continues running other code.
+After the operation finishes, the callback is put in a queue.
+Then the event loop takes that callback and runs it when the main thread is free.
+This is how Node works in a non blocking way.
+
+
+//------------------------------------------------------------------------
+// 4
+Call Stack: it runs the normal (sync) functions one by one.
+Event Queue: it stores the callbacks that are ready after async work is done.
+Event Loop: it connects both of them. It waits until the stack is empty then takes a callback from the queue and puts it on the stack.
+
+
+//------------------------------------------------------------------------
+// 5
+The thread pool is a group of threads created by Libuv.
+Node uses it for heavy tasks like file system, DNS, crypto and compression so the main thread stays free.
+The default size is 4, and we can change it using UV_THREADPOOL_SIZE.
+
+
+//------------------------------------------------------------------------
+// 6
+Blocking code means the main thread waits until the operation is finished, so nothing else can run during that time.
+Non blocking code means Node starts the operation and moves on, then comes back later through the event loop when it is done.
